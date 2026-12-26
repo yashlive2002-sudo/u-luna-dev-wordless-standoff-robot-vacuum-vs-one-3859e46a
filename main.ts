@@ -589,6 +589,11 @@ function drawDramaOverlay() {
   puff(405, 800, 36, 0.4);
   // sun glare on the rug near the middle
   glow(530, 780, 160, hex("#fff0b0"), 0.2, 1.8, 0.35);
+  // warm rim light from the window on the vacuum's lit flank and top edge, so the left rival
+  // is as readable as the pale sock on the right
+  glow(VX - 120, VT + 70, 120, hex("#ffc880"), 0.28, 1.3, 0.8);
+  stroke(arc(VX, VT - 2, VRX - 7, VRY - 4, Math.PI * 1.05, Math.PI * 1.55, 30), 4, hex("#fff0c8", 0.7));
+  glow(VX - 20, VB + 6, 150, hex("#ffd9a0"), 0.18, 1.5, 0.3);
   // the classic duel glint: a four-point twinkle on the brush tips and the sock's cheroot
   for (const [gx, gy, gs] of [[522, 700, 22], [892, 686, 18]]) {
     glow(gx, gy, gs * 1.4, hex("#ffffff"), 0.6);
