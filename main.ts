@@ -589,6 +589,11 @@ function drawDramaOverlay() {
   puff(405, 800, 36, 0.4);
   // sun glare on the rug near the middle
   glow(530, 780, 160, hex("#fff0b0"), 0.2, 1.8, 0.35);
+  // the classic duel glint: a four-point twinkle on the brush tips and the sock's cheroot
+  for (const [gx, gy, gs] of [[522, 700, 22], [892, 686, 18]]) {
+    glow(gx, gy, gs * 1.4, hex("#ffffff"), 0.6);
+    fillPoly([[gx, gy - gs], [gx + 3, gy - 3], [gx + gs, gy], [gx + 3, gy + 3], [gx, gy + gs], [gx - 3, gy + 3], [gx - gs, gy], [gx - 3, gy - 3]], hex("#ffffff", 0.95));
+  }
 }
 
 // ---------- 5. finishing ----------
